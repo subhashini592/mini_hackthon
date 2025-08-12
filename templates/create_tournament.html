@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Create Tournament</h2>
+  <form method="post">
+    <label>Name</label><input name="name" required>
+    <label>Description</label><textarea name="description"></textarea>
+    <button class="btn" type="submit">Create</button>
+  </form>
+{% endblock %}

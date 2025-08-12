@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Schedule Match - {{ tournament.name }}</h2>
+  <form method="post">
+    <label>Team A</label>
+    <select name="team_a" required>
+      {% for t in teams %}
+        <option value="{{ t._id }}">{{ t.name }}</option>
+      {% endfor %}
+    </select>
+
+    <label>Team B</label>
+    <select name="team_b" required>
+      {% for t in teams %}
+        <option value="{{ t._id }}">{{ t.name }}</option>
+      {% endfor %}
+    </select>
+
+    <label>Match time (ISO format, e.g. 2025-08-12T15:00)</label>
+    <input name="match_time" placeholder="YYYY-MM-DDTHH:MM" required>
+
+    <button class="btn" type="submit">Schedule</button>
+  </form>
+{% endblock %}

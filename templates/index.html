@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>All Tournaments</h2>
+  <div class="cards">
+    {% for t in tournaments %}
+      <div class="card">
+        <h3>{{ t.name }}</h3>
+        <p>{{ t.description or '' }}</p>
+        <a class="btn" href="{{ url_for('view_tournament', tid=str(t._id)) }}">View</a>
+        {% if session.get('is_admin') %}
+          <a class="btn" href="{{ url_for('create_team', tid=str(t._id)) }}">Add Team</a>
+          <a class="btn" href="{{ url_for('schedule_match', tid=str(t._id)) }}">Schedule Match</a>
+        {% endif %}
+      </div>
+    {% else %}
+      <p>No tournaments yet. {% if session.get('is_admin') %}Create one in Admin panel.{% endif %}</p>
+    {% endfor %}
+  </div>
+{% endblock %}

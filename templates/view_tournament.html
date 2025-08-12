@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ tournament.name }}</h2>
+  <p>{{ tournament.description }}</p>
+
+  <section>
+    <h3>Teams</h3>
+    <ul>
+      {% for t in teams %}
+        <li>{{ t.name }} — Coach: {{ t.coach or 'N/A' }}</li>
+      {% else %}
+        <li>No teams yet.</li>
+      {% endfor %}
+    </ul>
+    {% if session.get('is_admin') %}
+      <a class="btn" href="{{ url_for('create_team', tid=str(tournament._id)) }}">Add Team</a>
+    {% endif %}
+  </section>
+
+  <section>
+    <h3>Matches / Fixtures</h3>
+    <ul>
+      {% for m in matches %}
+        <li>
+          {% set ta = teams|selectattr('_id','equalto',m.team_a)|list|first %}
+          {% set tb = teams|selectattr('_id','equalto',m.team_b)|list|first %}
+          {{ (m.match_time).strftime('%Y-%m-%d %H:%M') if m.match_time else 'TBD' }}:
+          {{ ta.name if ta else 'Team A' }} vs {{ tb.name if tb else 'Team B' }}
+          {% if m.score %}
+            — Score: {{ m.score.a }} : {{ m.score.b }}
+          {% elif session.get('is_admin') %}
+            — <a href="{{ url_for('update_score', mid=str(m._id)) }}">Add score</a>
+          {% endif %}
+        </li>
+      {% else %}
+        <li>No matches scheduled.</li>
+      {% endfor %}
+    </ul>
+    {% if session.get('is_admin') %}
+      <a class="btn" href="{{ url_for('schedule_match', tid=str(tournament._id)) }}">Schedule Match</a>
+    {% endif %}
+  </section>
+
+  <section>
+    <h3>Leaderboard</h3>
+    <a class="btn" href="{{ url_for('leaderboard', tid=str(tournament._id)) }}">View Leaderboard</a>
+  </section>
+{% endblock %}

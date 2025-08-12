@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Leaderboard</h2>
+  <table class="league">
+    <thead><tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>PTS</th></tr></thead>
+    <tbody>
+      {% for row in leaderboard %}
+        <tr>
+          <td>{{ row.team_name }}</td>
+          <td>{{ row.played }}</td>
+          <td>{{ row.won }}</td>
+          <td>{{ row.draw }}</td>
+          <td>{{ row.lost }}</td>
+          <td>{{ row.goals_for }}</td>
+          <td>{{ row.goals_against }}</td>
+          <td>{{ row.points }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="8">No data</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
